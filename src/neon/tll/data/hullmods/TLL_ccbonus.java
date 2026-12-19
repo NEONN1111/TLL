@@ -54,7 +54,7 @@ public class TLL_ccbonus extends BaseHullMod {
 
         tooltip.addSectionHeading("Combat readiness decay", Alignment.MID, opad);
 
-        tooltip.addPara("Without this hullmor or any other modifiers, it would take %s seconds for "
+        tooltip.addPara("Without this hullmod or any other modifiers, it would take %s seconds for "
                         + "this ship to lose %s combat readiness, after its peak performance time has run out.", opad,
                 Misc.getHighlightColor(),
                 "" + (int) Math.round(secondsPerDeplomentCR),

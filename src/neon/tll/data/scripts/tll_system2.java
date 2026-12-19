@@ -30,7 +30,7 @@ public class tll_system2 implements SectorGeneratorPlugin {
 		Vector2f location = new Vector2f(-27697, 11959);
 
 		StarSystemAPI system = Global.getSector().createStarSystem("Alaugon");
-		system.setName("Alaugon");
+		//system.setName("Alaugon");
 		system.getLocation().set(location);
 		system.initNonStarCenter();
 		system.generateAnchorIfNeeded();
