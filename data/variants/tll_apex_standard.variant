@@ -1,39 +1,42 @@
 {
     "displayName": "Standard",
-    "fluxCapacitors": 17,
+    "fluxCapacitors": 19,
     "fluxVents": 30,
     "goalVariant": true,
     "hullId": "tll_apex",
     "hullMods": [
         "targetingunit",
+        "tll_aiswitch_auto",
+        "stabilizedshieldemitter",
+        "autorepair"
     ],
     "permaMods": [],
     "sMods": [],
-    "suppressedMods": [],
+    "tags": ["automated"],
     "variantId": "tll_apex_standard",
     "weaponGroups": [
         {
             "autofire": false,
             "mode": "LINKED",
             "weapons": {
-                "WS 006": "ionpulser",
                 "WS 005": "ionpulser",
+                "WS 006": "ionpulser"
             }
         },
         {
             "autofire": false,
             "mode": "LINKED",
             "weapons": {
-                "WS 007": "pulselaser",
                 "WS 004": "pulselaser",
+                "WS 007": "pulselaser"
             }
         },
         {
             "autofire": true,
             "mode": "LINKED",
             "weapons": {
-                "WS 003": "heavymauler",
                 "WS 000": "heavymauler",
+                "WS 003": "heavymauler"
             }
         },
         {
@@ -41,7 +44,7 @@
             "mode": "LINKED",
             "weapons": {
                 "WS 011": "lightdualac",
-                "WS 012": "lightdualac",
+                "WS 012": "lightdualac"
             }
         },
         {
@@ -50,11 +53,10 @@
             "weapons": {
                 "WS 008": "pdlaser",
                 "WS 009": "pdlaser",
-                "WS 013": "pdlaser",
                 "WS 010": "pdlaser",
+                "WS 013": "pdlaser"
             }
-        },
+        }
     ],
-    "wings": [],
-    "modules": [],
+    "wings": []
 }

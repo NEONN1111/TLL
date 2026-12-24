@@ -1,72 +1,57 @@
 {
-  "variantId": "tll_elucidation_standard",
-  "hullId": "tll_elucidation",
-  "displayName": "Standard",
-  "goalVariant": true,
-  "fluxCapacitors": 30,
-  "fluxVents": 30,
-  "quality": 1,
-  "permaMods": [],
-  "hullMods": [
-    "targetingunit",
-    "fluxdistributor",
-    "auxiliarythrusters",
-    "fluxcoil"
-  ],
-  "weaponGroups": [
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {
-        "WS0001": "hil",
-        "WS0004": "phasebeam",
-        "WS0005": "phasebeam"
-      }
-    },
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {
-        "WS0002": "lightag",
-        "WS0003": "lightag"
-      }
-    },
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {
-        "WS0011": "heavyneedler",
-        "WS0012": "heavyneedler"
-      }
-    },
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {}
-    },
-    {
-      "autofire": true,
-      "mode": "LINKED",
-      "weapons": {
-        "WS0006": "pdburst",
-        "WS0007": "pdburst",
-        "WS0008": "pdburst"
-      }
-    },
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {}
-    },
-    {
-      "autofire": false,
-      "mode": "LINKED",
-      "weapons": {}
-    }
-  ],
-  "modules": [],
-  "wings": [
-    "spark_wing",
-    "spark_wing"
-  ]
+    "displayName": "Standard",
+    "fluxCapacitors": 26,
+    "fluxVents": 30,
+    "goalVariant": true,
+    "hullId": "tll_elucidation",
+    "hullMods": [
+        "targetingunit",
+        "fluxdistributor",
+        "auxiliarythrusters",
+        "fluxcoil",
+        "autorepair"
+    ],
+    "permaMods": [],
+    "sMods": [],
+    "variantId": "tll_elucidation_standard",
+    "weaponGroups": [
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0001": "hil",
+                "WS0004": "phasebeam",
+                "WS0005": "phasebeam"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0002": "lightag",
+                "WS0003": "lightag"
+            }
+        },
+        {
+            "autofire": false,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0011": "heavyneedler",
+                "WS0012": "heavyneedler"
+            }
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS0006": "pdburst",
+                "WS0007": "pdburst",
+                "WS0008": "pdburst"
+            }
+        }
+    ],
+    "wings": [
+        "lux_wing",
+        "spark_wing"
+    ]
 }

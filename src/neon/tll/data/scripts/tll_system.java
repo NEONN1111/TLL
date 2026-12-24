@@ -27,9 +27,10 @@ public class tll_system implements SectorGeneratorPlugin {
 		system.getLocation().set(location);
 		system.initNonStarCenter();
 		system.generateAnchorIfNeeded();
-		system.addTag(Tags.THEME_REMNANT);
-		system.addTag(Tags.THEME_HIDDEN);
-		system.addTag(Tags.THEME_SPECIAL);
+		//system.addTag(Tags.THEME_REMNANT);
+		//system.addTag(Tags.THEME_HIDDEN);
+		//system.addTag(Tags.THEME_SPECIAL);
+		system.addTag(Tags.THEME_CORE_POPULATED);
 
 		system.setBackgroundTextureFilename("graphics/backgrounds/background5.jpg");
 

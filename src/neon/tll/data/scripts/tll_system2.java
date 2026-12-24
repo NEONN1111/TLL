@@ -34,9 +34,10 @@ public class tll_system2 implements SectorGeneratorPlugin {
 		system.getLocation().set(location);
 		system.initNonStarCenter();
 		system.generateAnchorIfNeeded();
-		system.addTag(Tags.THEME_REMNANT);
-		system.addTag(Tags.THEME_HIDDEN);
-		system.addTag(Tags.THEME_SPECIAL);
+		//system.addTag(Tags.THEME_REMNANT);
+		//system.addTag(Tags.THEME_HIDDEN);
+		//system.addTag(Tags.THEME_SPECIAL);
+		system.addTag(Tags.THEME_CORE_POPULATED);
 
 		system.setBackgroundTextureFilename("graphics/backgrounds/background5.jpg");
 
@@ -54,7 +55,7 @@ public class tll_system2 implements SectorGeneratorPlugin {
 
 		// Asteroid belts and rings
 		system.addAsteroidBelt(alaugon, 300, 2600, 800, 160, 220);
-		system.addRingBand(alaugon, "misc", "rings_asteroids0", 256f, 1, Color.white, 600f, 2600, 200f, null, null);
+		system.addRingBand(alaugon, "misc", "rings_asteroids0", 256f, 0, Color.white, 600f, 2600, 200f, null, null);
 		system.addRingBand(alaugon, "misc", "rings_dust0", 256f, 1, Color.white, 256f, 14500, 200f, Terrain.RING, null);
 
 		// Warning Beacon

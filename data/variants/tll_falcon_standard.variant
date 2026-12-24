@@ -1,35 +1,50 @@
 {
     "displayName": "Standard",
-    "fluxCapacitors": 25,
+    "fluxCapacitors": 21,
     "fluxVents": 30,
     "goalVariant": true,
     "hullId": "tll_falcon",
     "hullMods": [
         "blast_doors",
         "targetingunit",
+        "tll_aiswitch_auto"
     ],
     "permaMods": [],
     "sMods": [],
-    "suppressedMods": [],
+    "tags": ["automated"],
     "variantId": "tll_falcon_standard",
     "weaponGroups": [
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 007": "heavymauler",
+                "WS 008": "heavymauler"
+            }
+        },
         {
             "autofire": false,
             "mode": "LINKED",
             "weapons": {
-                "WS 008": "heavymauler",
-                "WS 007": "heavymauler",
+                "WS 001": "sabot",
+                "WS 002": "sabot"
             }
         },
         {
             "autofire": true,
             "mode": "LINKED",
             "weapons": {
-                "WS 006": "kineticblaster",
-                "WS 005": "kineticblaster",
+                "WS 005": "ionbeam",
+                "WS 006": "ionbeam"
             }
         },
-    ],
-    "wings": [],
-    "modules": [],
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {
+                "WS 003": "pdlaser",
+                "WS 004": "pdlaser"
+            }
+        }
+    ]
 }

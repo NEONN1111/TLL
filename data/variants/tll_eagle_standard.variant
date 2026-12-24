@@ -1,67 +1,65 @@
 {
     "displayName": "Standard",
-    "fluxCapacitors": 29,
+    "fluxCapacitors": 21,
     "fluxVents": 30,
     "goalVariant": true,
     "hullId": "tll_eagle",
     "hullMods": [
         "targetingunit",
+        "tll_aiswitch_auto",
+        "auxiliarythrusters",
+        "stabilizedshieldemitter",
+        "fluxdistributor"
     ],
     "permaMods": [],
     "sMods": [],
-    "suppressedMods": [],
+    "tags": ["automated"],
     "variantId": "tll_eagle_standard",
     "weaponGroups": [
         {
             "autofire": false,
             "mode": "LINKED",
             "weapons": {
-                "WS 008": "phasebeam",
                 "WS 007": "phasebeam",
+                "WS 008": "phasebeam"
             }
         },
         {
             "autofire": false,
             "mode": "ALTERNATING",
             "weapons": {
-                "WS 002": "sabot",
                 "WS 001": "sabot",
+                "WS 002": "sabot"
             }
         },
         {
             "autofire": false,
             "mode": "LINKED",
-            "weapons": {
-                "WS 013": "pulselaser",
-            }
+            "weapons": {"WS 013": "pulselaser"}
+        },
+        {
+            "autofire": true,
+            "mode": "LINKED",
+            "weapons": {"WS 009": "heavyneedler"}
         },
         {
             "autofire": true,
             "mode": "LINKED",
             "weapons": {
-                "WS 009": "heavyneedler",
-            }
-        },
-        {
-            "autofire": true,
-            "mode": "LINKED",
-            "weapons": {
-                "WS 006": "heavyburst",
                 "WS 005": "heavyburst",
+                "WS 006": "heavyburst"
             }
         },
         {
             "autofire": true,
             "mode": "LINKED",
             "weapons": {
-                "WS 004": "pdlaser",
                 "WS 003": "pdlaser",
-                "WS 011": "pdlaser",
-                "WS 012": "pdlaser",
+                "WS 004": "pdlaser",
                 "WS 010": "pdlaser",
+                "WS 011": "pdlaser",
+                "WS 012": "pdlaser"
             }
-        },
-    ],
-    "wings": [],
-    "modules": [],
+        }
+    ]
 }
