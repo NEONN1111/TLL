@@ -20,7 +20,7 @@ public class tll_system implements SectorGeneratorPlugin {
 
 	@Override
 	public void generate(SectorAPI sector) {
-		Vector2f location = new Vector2f(-29697, 13959);
+		Vector2f location = new Vector2f(-31697, 13959);
 
 		StarSystemAPI system = Global.getSector().createStarSystem("Alphard");
 		//system.setName("Alphard");
