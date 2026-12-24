@@ -40,11 +40,6 @@ public class tll_system2 implements SectorGeneratorPlugin {
 
 		system.setBackgroundTextureFilename("graphics/backgrounds/background5.jpg");
 
-		// Clear nebula
-		HyperspaceTerrainPlugin hyperTerrain = (HyperspaceTerrainPlugin) Misc.getHyperspaceTerrain().getPlugin();
-		NebulaEditor editor = new NebulaEditor(hyperTerrain);
-		editor.clearArc(system.getLocation().x, system.getLocation().y, 0, 200, 0, 360f);
-
 		// Star
 		PlanetAPI alaugon = system.initStar("tll_alaugon",
 				"star_yellow",
@@ -58,9 +53,9 @@ public class tll_system2 implements SectorGeneratorPlugin {
 		system.getLocation().set(location);
 
 		// Asteroid belts and rings
-		system.addAsteroidBelt(alaugon, 300, 2600, 1000, 160, 220);
-		system.addRingBand(alaugon, "misc", "rings_asteroids0", 256f, 1, Color.white, 256f, 14000, 200f, null, null);
-		system.addRingBand(alaugon, "misc", "rings_dust0", 256f, 1, Color.white, 256f, 14500, 200f, null, null);
+		system.addAsteroidBelt(alaugon, 300, 2600, 800, 160, 220);
+		system.addRingBand(alaugon, "misc", "rings_asteroids0", 256f, 1, Color.white, 600f, 2600, 200f, null, null);
+		system.addRingBand(alaugon, "misc", "rings_dust0", 256f, 1, Color.white, 256f, 14500, 200f, Terrain.RING, null);
 
 		// Warning Beacon
 		SectorEntityToken anchor = system.getHyperspaceAnchor();
@@ -83,7 +78,7 @@ public class tll_system2 implements SectorGeneratorPlugin {
 		AlaugonBuoy.setCircularOrbit(alaugon, 310, 7000, 280);
 
 		// Vosta (Main colony - Alpine planet)
-		PlanetAPI vosta = system.addPlanet("tll_vosta", alaugon, "Vosta", "TLL_alpine", 50, 100, 9200, 330);
+		PlanetAPI vosta = system.addPlanet("tll_vosta", alaugon, "Vosta", "TLL_alpine", 135, 100, 9200, 330);
 		vosta.setCustomDescriptionId("tll_vosta");
 		vosta.setFaction("tll");
 		vosta.getMemoryWithoutUpdate().set(NOT_RANDOM_MISSION_TARGET, true);
@@ -133,7 +128,7 @@ public class tll_system2 implements SectorGeneratorPlugin {
 		vostaMarket.addSubmarket(Submarkets.SUBMARKET_STORAGE);
 
 		vosta.setMarket(vostaMarket);
-		Global.getSector().getEconomy().addMarket(vostaMarket, true);
+		Global.getSector().getEconomy().addMarket(vostaMarket, false);
 
 		// Hades (Ice Giant - NOT A COLONY, just a planet with rings)
 		PlanetAPI hades = system.addPlanet("tll_hades", alaugon, "Hades", "ice_giant", 50, 340, 6000, 450);
@@ -144,12 +139,12 @@ public class tll_system2 implements SectorGeneratorPlugin {
 		// NO MARKET for Hades - it's an uninhabited ice giant
 
 		// Rings for Hades
-		system.addAsteroidBelt(hades, 300, 750, 300, 160, 220);
-		system.addRingBand(hades, "misc", "rings_asteroids0", 256f, 1, Color.white, 256f, 14000, 200f, null, null);
-		system.addRingBand(hades, "misc", "rings_dust0", 256f, 1, Color.white, 256f, 14500, 200f, null, null);
+		system.addAsteroidBelt(hades, 60, 750, 300, 160, 220);
+		system.addRingBand(hades, "misc", "rings_asteroids0", 256f, 1, Color.white, 256f, 750, 200f, null, null);
+		system.addRingBand(hades, "misc", "rings_dust0", 256f, 1, Color.white, 256f, 1000, 200f, null, null);
 
 		// Amphitrite (Water moon of Hades - colony)
-		PlanetAPI amphitrite = system.addPlanet("tll_amphitrite", hades, "Amphitrite", "water", 50, 75, 1200, 230);
+		PlanetAPI amphitrite = system.addPlanet("tll_amphitrite", hades, "Amphitrite", "water", 50, 75, 1300, 40);
 		amphitrite.setCustomDescriptionId("tll_amphitrite");
 		amphitrite.setFaction(TLL_factions.TELLASIAN_LEAGUE);
 		amphitrite.getMemoryWithoutUpdate().set(NOT_RANDOM_MISSION_TARGET, true);
@@ -190,17 +185,17 @@ public class tll_system2 implements SectorGeneratorPlugin {
 		amphitriteMarket.addSubmarket(Submarkets.SUBMARKET_STORAGE);
 
 		amphitrite.setMarket(amphitriteMarket);
-		Global.getSector().getEconomy().addMarket(amphitriteMarket, true);
+		Global.getSector().getEconomy().addMarket(amphitriteMarket, false);
 
 		// Amoxyl (Barren moon of Hades - NO COLONY, just a barren planet)
-		PlanetAPI vbarren1 = system.addPlanet("tll_vbarren1", hades, "Amoxyl", "barren", 50, 60, 1600, 520);
+		PlanetAPI vbarren1 = system.addPlanet("tll_vbarren1", hades, "Amoxyl", "barren", 50, 60, 1900, 50);
 		vbarren1.setCustomDescriptionId("tll_vbarren1");
 		vbarren1.getMemoryWithoutUpdate().set(NOT_RANDOM_MISSION_TARGET, true);
 		vbarren1.getMemoryWithoutUpdate().set("$tll_vbarren1", true);
 		// NO MARKET for Amoxyl - it's uninhabited
 
 		// Pyrite (Moon of Amoxyl - NO COLONY)
-		PlanetAPI vbarren2 = system.addPlanet("tll_vbarren2", vbarren1, "Pyrite", "barren", 50, 45, 300, 100);
+		PlanetAPI vbarren2 = system.addPlanet("tll_vbarren2", vbarren1, "Pyrite", "barren", 50, 40, 250, 15);
 		vbarren2.setCustomDescriptionId("tll_vbarren2");
 		vbarren2.getMemoryWithoutUpdate().set(NOT_RANDOM_MISSION_TARGET, true);
 		vbarren2.getMemoryWithoutUpdate().set("$tll_vbarren2", true);
@@ -214,10 +209,10 @@ public class tll_system2 implements SectorGeneratorPlugin {
 		// NO MARKET for Uside
 
 		// Inactive Gate
-		SectorEntityToken deadgate2 = system.addCustomEntity("tll_deadgate", "Inactive Gate",
+		SectorEntityToken deadgate2 = system.addCustomEntity("tll_deadgate", "Alaugon Gate",
 				"inactive_gate", "neutral");
-		deadgate2.setCircularOrbitPointingDown(alaugon, 270, 4900, 175);
-		deadgate2.setCustomDescriptionId("tll_deadgate2");
+		deadgate2.setCircularOrbitPointingDown(alaugon, 270, 4900, 200);
+		//deadgate2.setCustomDescriptionId("tll_deadgate2");
 		deadgate2.setInteractionImage("illustrations", "dead_gate");
 		deadgate2.getMemoryWithoutUpdate().set("$tll_deadgatetag2", true);
 
@@ -254,13 +249,20 @@ public class tll_system2 implements SectorGeneratorPlugin {
 		addDerelict(system, debrisalaugon_main2, "hound_Starting", ShipRecoverySpecial.ShipCondition.WRECKED, 100f, true);
 
 		// Generate jump points
-		system.autogenerateHyperspaceJumpPoints(true, true, true);
-	}
+		JumpPointAPI jumpPoint1 = Global.getFactory().createJumpPoint("inner_jump", "Inner Jump-point");
+		jumpPoint1.setCircularOrbit( system.getEntityById("tll_alaugon"), 45, 3400, 200);
+		system.addEntity(jumpPoint1);
 
-	void cleanup(StarSystemAPI system) {
+		JumpPointAPI jumpPoint2 = Global.getFactory().createJumpPoint("fringe_jump", "Fringe Jump-point");
+		jumpPoint2.setCircularOrbit( system.getEntityById("tll_alaugon"), 290, 13500, 475);
+		system.addEntity(jumpPoint2);
+
+		system.autogenerateHyperspaceJumpPoints(true, false, true);
+
 		HyperspaceTerrainPlugin plugin = (HyperspaceTerrainPlugin) Misc.getHyperspaceTerrain().getPlugin();
 		NebulaEditor editor = new NebulaEditor(plugin);
 		float minRadius = plugin.getTileSize() * 2f;
+
 		float radius = system.getMaxRadiusInHyperspace();
 		editor.clearArc(system.getLocation().x, system.getLocation().y, 0, radius + minRadius * 0.5f, 0, 360f);
 		editor.clearArc(system.getLocation().x, system.getLocation().y, 0, radius + minRadius, 0, 360f, 0.25f);

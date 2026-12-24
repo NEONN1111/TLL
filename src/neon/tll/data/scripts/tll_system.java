@@ -33,11 +33,6 @@ public class tll_system implements SectorGeneratorPlugin {
 
 		system.setBackgroundTextureFilename("graphics/backgrounds/background5.jpg");
 
-		// Clear nebula
-		HyperspaceTerrainPlugin hyperTerrain = (HyperspaceTerrainPlugin) Misc.getHyperspaceTerrain().getPlugin();
-		NebulaEditor editor = new NebulaEditor(hyperTerrain);
-		editor.clearArc(system.getLocation().x, system.getLocation().y, 0, 200, 0, 360f);
-
 		// Star
 		PlanetAPI alphard = system.initStar("tll_alphard",
 				"star_blue_supergiant",
@@ -52,11 +47,11 @@ public class tll_system implements SectorGeneratorPlugin {
 
 		// Asteroid belts
 		system.addAsteroidBelt(alphard, 300, 20000, 1000, 160, 220);
-		system.addRingBand(alphard, "misc", "rings_asteroids0", 256f, 1, Color.white, 256f, 19000, 200f, null, null);
-		system.addRingBand(alphard, "misc", "rings_dust0", 256f, 1, Color.white, 256f, 19000, 200f, null, null);
+		system.addRingBand(alphard, "misc", "rings_asteroids0", 256f, 3, Color.white, 256f, 20000, 200f, null, null);
+		system.addRingBand(alphard, "misc", "rings_dust0", 256f, 1, Color.white, 256f, 19000, 200f, Terrain.RING, null);
 
 		// Pyyrhus (Gas Giant with colony)
-		PlanetAPI pyyhrus = system.addPlanet("tll_pyyrhus", alphard, "Pyyrhus", "gas_giant", 50, 300, 9000, 400);
+		PlanetAPI pyyhrus = system.addPlanet("tll_pyyrhus", alphard, "Pyyrhus", "gas_giant", 210, 300, 9000, 400);
 		pyyhrus.setCustomDescriptionId("tll_pyyhrus");
 		pyyhrus.setFaction("tll");
 		pyyhrus.getMemoryWithoutUpdate().set(NOT_RANDOM_MISSION_TARGET, true);
@@ -117,7 +112,7 @@ public class tll_system implements SectorGeneratorPlugin {
 		Global.getSector().getEconomy().addMarket(pyyhrusMarket, true);
 
 		// Vokha (Moon of Pyyrhus with colony)
-		PlanetAPI vokha = system.addPlanet("tll_vokha", pyyhrus, "Vokha", "barren-desert", 50, 60, 720, 90);
+		PlanetAPI vokha = system.addPlanet("tll_vokha", pyyhrus, "Vokha", "barren-desert", 170, 60, 720, 90);
 		vokha.setCustomDescriptionId("tll_vokha");
 		vokha.setFaction("tll");
 		vokha.getMemoryWithoutUpdate().set(NOT_RANDOM_MISSION_TARGET, true);
@@ -196,7 +191,7 @@ public class tll_system implements SectorGeneratorPlugin {
 		VigilBuoy.setCircularOrbit(alphard, 310, 7000, 280);
 
 		// Brigid (Barren planet with colony)
-		PlanetAPI brigid = system.addPlanet("tll_brigid", alphard, "Brigid", "barren-bombarded", 50, 80, 3800, 90);
+		PlanetAPI brigid = system.addPlanet("tll_brigid", alphard, "Brigid", "barren-bombarded", 70, 80, 3800, 175);
 		brigid.setCustomDescriptionId("tll_brigid");
 		brigid.setFaction("tll");
 		brigid.getMemoryWithoutUpdate().set(NOT_RANDOM_MISSION_TARGET, true);
@@ -239,7 +234,7 @@ public class tll_system implements SectorGeneratorPlugin {
 		Global.getSector().getEconomy().addMarket(brigidMarket, true);
 
 		// Tellas (Main colony)
-		PlanetAPI habplanet = system.addPlanet("tll_tellas", alphard, "Tellas", "terran", 50, 75, 5900, 90);
+		PlanetAPI habplanet = system.addPlanet("tll_tellas", alphard, "Tellas", "terran", 50, 75, 5900, 250);
 		habplanet.setCustomDescriptionId("tll_tellas");
 		habplanet.setFaction("tll");
 		habplanet.getMemoryWithoutUpdate().set(NOT_RANDOM_MISSION_TARGET, true);
@@ -298,8 +293,6 @@ public class tll_system implements SectorGeneratorPlugin {
 		tellasMarket.getIndustry(Industries.MEGAPORT).setAICoreId(Commodities.BETA_CORE);
 		tellasMarket.getIndustry(Industries.COMMERCE).setAICoreId(Commodities.ALPHA_CORE);
 
-
-
 		// Add submarkets
 		tellasMarket.addSubmarket(Submarkets.SUBMARKET_OPEN);
 		tellasMarket.addSubmarket(Submarkets.GENERIC_MILITARY);
@@ -354,24 +347,33 @@ public class tll_system implements SectorGeneratorPlugin {
 		Global.getSector().getEconomy().addMarket(nisseMarket, true);
 
 		// Inactive Gate
-		SectorEntityToken deadgate = system.addCustomEntity("tll_deadgate", "Inactive Gate",
+		SectorEntityToken deadgate = system.addCustomEntity("tll_deadgate", "Alphard Gate",
 				"inactive_gate", "neutral");
-		deadgate.setCircularOrbitPointingDown(alphard, 270, 4900, 175);
+		deadgate.setCircularOrbitPointingDown(alphard, 230, 5900, 250);
 		deadgate.setInteractionImage("illustrations", "dead_gate");
 		deadgate.getMemoryWithoutUpdate().set("$tll_deadgatetag", true);
 
 		// Generate jump points
-		system.autogenerateHyperspaceJumpPoints(true, true, true);
-	}
+		JumpPointAPI jumpPoint1 = Global.getFactory().createJumpPoint("outer_jump", "Outer Jump-point");
+		jumpPoint1.setCircularOrbit( system.getEntityById("tll_alphard"), 150, 7600, 275);
+		system.addEntity(jumpPoint1);
 
-	void cleanup(StarSystemAPI system) {
+		JumpPointAPI jumpPoint2 = Global.getFactory().createJumpPoint("fringe_jump", "Fringe Jump-point");
+		jumpPoint2.setCircularOrbit( system.getEntityById("tll_alphard"), 290, 18000, 475);
+		system.addEntity(jumpPoint2);
+
+
+		system.autogenerateHyperspaceJumpPoints(true, false, true);
+
 		HyperspaceTerrainPlugin plugin = (HyperspaceTerrainPlugin) Misc.getHyperspaceTerrain().getPlugin();
 		NebulaEditor editor = new NebulaEditor(plugin);
 		float minRadius = plugin.getTileSize() * 2f;
+
 		float radius = system.getMaxRadiusInHyperspace();
 		editor.clearArc(system.getLocation().x, system.getLocation().y, 0, radius + minRadius * 0.5f, 0, 360f);
 		editor.clearArc(system.getLocation().x, system.getLocation().y, 0, radius + minRadius, 0, 360f, 0.25f);
 	}
+
 }
 
 
