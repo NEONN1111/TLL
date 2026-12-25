@@ -34,10 +34,12 @@ public class tll_system2 implements SectorGeneratorPlugin {
 		system.getLocation().set(location);
 		system.initNonStarCenter();
 		system.generateAnchorIfNeeded();
+
+		system.addTag(Tags.THEME_CORE);
+		system.addTag(Tags.THEME_CORE_POPULATED);
 		//system.addTag(Tags.THEME_REMNANT);
 		//system.addTag(Tags.THEME_HIDDEN);
 		//system.addTag(Tags.THEME_SPECIAL);
-		system.addTag(Tags.THEME_CORE_POPULATED);
 
 		system.setBackgroundTextureFilename("graphics/backgrounds/background5.jpg");
 
@@ -129,6 +131,9 @@ public class tll_system2 implements SectorGeneratorPlugin {
 		vostaMarket.addSubmarket(Submarkets.SUBMARKET_STORAGE);
 
 		vosta.setMarket(vostaMarket);
+
+		vostaMarket.reapplyIndustries();
+
 		Global.getSector().getEconomy().addMarket(vostaMarket, false);
 
 		// Hades (Ice Giant - NOT A COLONY, just a planet with rings)
@@ -186,6 +191,9 @@ public class tll_system2 implements SectorGeneratorPlugin {
 		amphitriteMarket.addSubmarket(Submarkets.SUBMARKET_STORAGE);
 
 		amphitrite.setMarket(amphitriteMarket);
+
+		amphitriteMarket.reapplyIndustries();
+
 		Global.getSector().getEconomy().addMarket(amphitriteMarket, false);
 
 		// Amoxyl (Barren moon of Hades - NO COLONY, just a barren planet)

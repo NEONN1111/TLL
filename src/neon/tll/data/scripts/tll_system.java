@@ -27,10 +27,12 @@ public class tll_system implements SectorGeneratorPlugin {
 		system.getLocation().set(location);
 		system.initNonStarCenter();
 		system.generateAnchorIfNeeded();
+
+		system.addTag(Tags.THEME_CORE);
+		system.addTag(Tags.THEME_CORE_POPULATED);
 		//system.addTag(Tags.THEME_REMNANT);
 		//system.addTag(Tags.THEME_HIDDEN);
 		//system.addTag(Tags.THEME_SPECIAL);
-		system.addTag(Tags.THEME_CORE_POPULATED);
 
 		system.setBackgroundTextureFilename("graphics/backgrounds/background5.jpg");
 
@@ -110,7 +112,10 @@ public class tll_system implements SectorGeneratorPlugin {
 		pyyhrusMarket.addSubmarket(Submarkets.SUBMARKET_STORAGE);
 
 		pyyhrus.setMarket(pyyhrusMarket);
-		Global.getSector().getEconomy().addMarket(pyyhrusMarket, true);
+
+		pyyhrusMarket.reapplyIndustries();
+
+		Global.getSector().getEconomy().addMarket(pyyhrusMarket, false);
 
 		// Vokha (Moon of Pyyrhus with colony)
 		PlanetAPI vokha = system.addPlanet("tll_vokha", pyyhrus, "Vokha", "barren-desert", 170, 60, 720, 90);
@@ -171,7 +176,10 @@ public class tll_system implements SectorGeneratorPlugin {
 		vokhaMarket.addSubmarket(Submarkets.SUBMARKET_STORAGE);
 
 		vokha.setMarket(vokhaMarket);
-		Global.getSector().getEconomy().addMarket(vokhaMarket, true);
+
+		vokhaMarket.reapplyIndustries();
+
+		Global.getSector().getEconomy().addMarket(vokhaMarket, false);
 
 		// Warning Beacon
 		SectorEntityToken anchor = system.getHyperspaceAnchor();
@@ -232,7 +240,10 @@ public class tll_system implements SectorGeneratorPlugin {
 		brigidMarket.addSubmarket(Submarkets.SUBMARKET_STORAGE);
 
 		brigid.setMarket(brigidMarket);
-		Global.getSector().getEconomy().addMarket(brigidMarket, true);
+
+		brigidMarket.reapplyIndustries();
+
+		Global.getSector().getEconomy().addMarket(brigidMarket, false);
 
 		// Tellas (Main colony)
 		PlanetAPI habplanet = system.addPlanet("tll_tellas", alphard, "Tellas", "terran", 50, 75, 5900, 250);
@@ -301,7 +312,10 @@ public class tll_system implements SectorGeneratorPlugin {
 		tellasMarket.addSubmarket(Submarkets.SUBMARKET_STORAGE);
 
 		habplanet.setMarket(tellasMarket);
-		Global.getSector().getEconomy().addMarket(tellasMarket, true);
+
+		tellasMarket.reapplyIndustries();
+
+		Global.getSector().getEconomy().addMarket(tellasMarket, false);
 
 		// Nisse (Cryovolcanic with colony)
 		PlanetAPI nisse = system.addPlanet("tll_nisse", alphard, "Nisse", "cryovolcanic", 50, 50, 14000, 450);
@@ -345,7 +359,10 @@ public class tll_system implements SectorGeneratorPlugin {
 		nisseMarket.addSubmarket(Submarkets.SUBMARKET_STORAGE);
 
 		nisse.setMarket(nisseMarket);
-		Global.getSector().getEconomy().addMarket(nisseMarket, true);
+
+		nisseMarket.reapplyIndustries();
+
+		Global.getSector().getEconomy().addMarket(nisseMarket, false);
 
 		// Inactive Gate
 		SectorEntityToken deadgate = system.addCustomEntity("tll_deadgate", "Alphard Gate",
